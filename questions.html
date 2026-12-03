@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>OpenBoards - Read a Paper as Clean Questions</title>
+<meta name="description" content="Read a CBSE Class 10 question paper in your browser, see each question on its own and get the maths in clean LaTeX. Free, no login, nothing uploaded.">
+<link rel="canonical" href="https://openboards.vercel.app/questions">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("ob-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="qp">
+<header class="qp-bar">
+  <a class="brand" href="/papers">OpenBoards</a>
+  <span class="qp-crumb">Question practice</span>
+  <span class="qp-grow"></span>
+  <a class="qp-back-link" href="/papers">All papers</a>
+  <button class="theme-btn" type="button" data-theme-toggle></button>
+</header>
+
+<main class="qp-main">
+  <section class="qp-setup" id="setup">
+    <div class="qp-intro">
+      <h1>Read a paper, one question at a time</h1>
+      <p>Drop a PDF or a photo of a paper. OpenBoards reads the text on your device, tidies the maths into LaTeX and lays the questions out for focused practice. Nothing is uploaded.</p>
+    </div>
+
+    <div class="qp-panel qp-pick">
+      <div class="qp-field">
+        <label for="qp-subject">Subject</label>
+        <select id="qp-subject"></select>
+      </div>
+      <div class="qp-field">
+        <label for="qp-paper">Paper</label>
+        <select id="qp-paper"></select>
+      </div>
+      <div class="qp-field narrow">
+        <label for="qp-lang">Printed in</label>
+        <select id="qp-lang">
+          <option value="eng">English</option>
+          <option value="eng+hin">English + Hindi</option>
+        </select>
+      </div>
+      <button class="qp-btn primary" id="qp-run" type="button">Read this paper</button>
+    </div>
+
+    <div class="qp-alt">
+      <div class="qp-drop" id="qp-drop" role="button" tabindex="0" aria-label="Choose a PDF or image">
+        <input type="file" id="qp-file" accept="application/pdf,image/*" hidden>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg>
+        <b>Drop a PDF or image here</b>
+        <span>or click to choose a file</span>
+      </div>
+      <div class="qp-or"><span>or</span></div>
+      <div class="qp-paste">
+        <label for="qp-text">Paste text from a paper</label>
+        <textarea id="qp-text" rows="5" placeholder="1. If x2 - 5x + 6 = 0, then the roots are&#10;(A) 2, 3   (B) -2, -3   (C) 1, 6   (D) -1, -6"></textarea>
+        <div class="qp-paste-row">
+          <button class="qp-btn" id="qp-load-text" type="button">Turn into questions</button>
+          <button class="qp-linkbtn" id="qp-sample" type="button">Try a sample</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="qp-note">Printed English reads best. OCR is a helpful first pass, so give the equations a quick check. You can edit any question by copying its LaTeX.</p>
+    <p class="qp-error" id="qp-error" role="alert" hidden></p>
+  </section>
+
+  <section class="qp-study" id="study" hidden>
+    <div class="qp-study-head">
+      <button class="qp-back-btn" id="qp-new" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        New paper
+      </button>
+      <div class="qp-study-title">
+        <b id="qp-title"></b>
+        <span id="qp-meta"></span>
+      </div>
+      <div class="qp-done-count" id="qp-done-count"></div>
+    </div>
+    <div class="qp-bar-track" aria-hidden="true"><i id="qp-bar"></i></div>
+
+    <div class="qp-grid">
+      <nav class="qp-list" id="qp-list" aria-label="Questions"></nav>
+      <div class="qp-reader">
+        <article class="qp-card" id="qp-card" aria-live="polite"></article>
+
+        <div class="qp-nav">
+          <button class="qp-btn" id="qp-prev" type="button">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            Previous
+          </button>
+          <span class="qp-pos" id="qp-pos"></span>
+          <button class="qp-btn primary" id="qp-next" type="button">
+            Next
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="qp-tools">
+          <button class="qp-tool" id="qp-done" type="button">Mark done</button>
+          <button class="qp-tool" id="qp-copy" type="button">Copy LaTeX</button>
+          <button class="qp-tool" id="qp-tex" type="button">Download .tex</button>
+          <button class="qp-tool" id="qp-src-toggle" type="button" aria-controls="qp-src">Show LaTeX</button>
+          <span class="qp-keys">← → to move · D to mark done · L for LaTeX</span>
+        </div>
+        <pre class="qp-src" id="qp-src" hidden></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="qp-progress" id="qp-progress" hidden>
+  <div class="qp-progress-card" role="status" aria-live="polite">
+    <div class="qp-spinner" aria-hidden="true"></div>
+    <p id="qp-progress-msg">Starting…</p>
+    <div class="qp-bar-track"><i id="qp-progress-bar" style="width:2%"></i></div>
+    <button class="qp-linkbtn" id="qp-cancel" type="button">Cancel</button>
+    <small>First run downloads the reader (about 12 MB). Later runs are quicker.</small>
+  </div>
+</div>
+
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/data/papers.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/track.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="/assets/js/ocr/latex.js"></script>
+<script src="/assets/js/ocr/sample.js"></script>
+<script src="/assets/js/ocr/engine.js"></script>
+<script src="/assets/js/ocr/app.js"></script>
+</body>
+</html>

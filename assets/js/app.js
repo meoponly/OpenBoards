@@ -91,7 +91,10 @@
   function buildNav() {
     var h = '<div class="sb-group top"><ul><li><a class="nav-link" href="/papers" data-s="all">' +
       '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>' +
-      '<span class="t">All papers</span></a></li></ul></div>' +
+      '<span class="t">All papers</span></a></li>' +
+      '<li><a class="nav-link" href="/questions">' +
+      '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.7v.3"/><path d="M12 17h.01"/></svg>' +
+      '<span class="t">Question practice</span></a></li></ul></div>' +
       '<div class="sb-group"><span class="sb-label">Subjects</span><ul>';
     SUBJECTS.forEach(function (s) {
       h += '<li><a class="nav-link" href="/papers?subject=' + s.key + '" data-s="' + s.key + '">' +
@@ -304,7 +307,7 @@
   }
   nav.addEventListener("click", function (e) {
     var a = e.target.closest(".nav-link");
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!a || !a.dataset.s || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     go(a.dataset.s, true);
   });

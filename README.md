@@ -23,6 +23,7 @@ Preview any paper in your browser, or download a whole subject as a ZIP.
 
 - **783 papers** across **7 subjects**: Mathematics, Science, Social Science, English, Hindi Course A, Hindi Course B and AI / IT
 - **Instant preview** in a built-in PDF viewer, with previous / next arrows and keyboard support
+- **Question practice**: read any paper as clean LaTeX questions, one at a time, with OCR running entirely in your browser
 - **Filters that stay out of your way**: subject, year, exam type, sort order and a search box
 - **ZIP downloads** for a whole subject, or in parts of 50 papers
 - **Light and dark mode**, remembered between visits
@@ -49,6 +50,7 @@ OpenBoards/
 ├── admin.html                  private stats dashboard (served at /admin)
 ├── api/geo.js                  returns country only, for stats
 ├── view.html                   standalone PDF page (served at /view)
+├── questions.html              question reader (served at /questions)
 ├── legal.html                  privacy policy and terms (served at /legal)
 ├── vercel.json                 clean URLs and caching
 ├── sitemap.xml
@@ -60,8 +62,14 @@ OpenBoards/
 │   │   ├── track.js            anonymous usage stats (public pages)
 │   │   ├── admin.js            the /admin dashboard
 │   │   ├── theme.js            light / dark switch (all pages)
-│   │   └── app.js              the papers app
+│   │   ├── app.js              the papers app
+│   │   └── ocr/
+│   │       ├── latex.js        text -> LaTeX + question splitter (tested)
+│   │       ├── engine.js       PDF pages + in-browser OCR
+│   │       ├── app.js          the /questions screen
+│   │       └── sample.js       demo text for "Try a sample"
 │   └── data/papers.js          the list of every paper
+├── tests/                      node --test tests/
 └── papers/                     the PDFs, one folder per subject
     ├── math/  science/  social/  english/
     └── hindi_a/  hindi_b/  ait/
@@ -70,6 +78,23 @@ OpenBoards/
 ## Run it on your computer
 
 No build step. Links are root-relative, so use a local server: `npx vercel dev`, or `python -m http.server` and open `http://localhost:8000/papers.html`.
+
+## Question practice (/questions)
+
+Open any paper as a clean set of questions, one at a time.
+
+1. Pick a subject and paper, drop in a PDF or an image, or paste text.
+2. The paper is read with Tesseract.js **inside the browser**; the file is never uploaded.
+3. Numbered questions are split apart, section headings and marks are picked up, and the maths is converted to LaTeX.
+4. KaTeX renders each question. Move with **Previous / Next** or the **arrow keys**, press **D** to mark a question done (kept in your browser), copy the LaTeX, or download every question as a `.tex` file.
+
+OCR is a helpful first pass, not a guarantee: give the equations a quick check, and edit the LaTeX if a symbol came out wrong. For Hindi papers, choose **English + Hindi** in the picker.
+
+The converter and splitter in `assets/js/ocr/latex.js` are plain functions with no DOM or network code, so they can be tested directly. The suite needs only Node:
+
+```sh
+node --test tests/
+```
 
 ## Add or change a paper
 
