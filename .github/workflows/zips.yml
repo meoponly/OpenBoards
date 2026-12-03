@@ -1,0 +1,27 @@
+name: Build subject ZIPs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['papers/**']
+permissions:
+  contents: write
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip each subject
+        run: |
+          mkdir -p out
+          for d in papers/*/; do
+            s=$(basename "$d")
+            (cd "$d" && zip -qr -0 "../../out/$s.zip" .)
+          done
+          ls -lh out
+      - name: Upload to release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --target main --title "Subject ZIPs" --notes "One ZIP per subject."
+          gh release upload v1.0.0 out/*.zip --clobber
