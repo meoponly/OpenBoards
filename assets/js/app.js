@@ -6,7 +6,6 @@
 
   var OB = window.OB || { releases: "", pdfBase: {} };
   var REL = OB.releases;
-  var CHUNK = 50;
 
   var SUBJECTS = [
     { key: "math", name: "Mathematics", color: "#2563eb" },
@@ -91,10 +90,7 @@
   function buildNav() {
     var h = '<div class="sb-group top"><ul><li><a class="nav-link" href="/papers" data-s="all">' +
       '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>' +
-      '<span class="t">All papers</span></a></li>' +
-      '<li><a class="nav-link" href="/questions">' +
-      '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.7v.3"/><path d="M12 17h.01"/></svg>' +
-      '<span class="t">Question practice</span></a></li></ul></div>' +
+      '<span class="t">All papers</span></a></li></ul></div>' +
       '<div class="sb-group"><span class="sb-label">Subjects</span><ul>';
     SUBJECTS.forEach(function (s) {
       h += '<li><a class="nav-link" href="/papers?subject=' + s.key + '" data-s="' + s.key + '">' +
@@ -142,19 +138,13 @@
       h += "</div></div>";
     });
     h += '<span class="spacer"></span>';
-    if (state.subject !== "all") {
-      var s = find(state.subject), n = (DATA[s.key] || []).length, parts = Math.ceil(n / CHUNK);
-      h += '<div class="dd right" data-k="zip"><button class="pill solo accent" type="button" aria-haspopup="menu" aria-expanded="false">' + ICON.dl + "Download ZIP" + ICON.chev + '</button>' +
-        '<div class="dd-menu" role="menu" hidden><a role="menuitem" href="' + REL + s.key + '.zip" download>All ' + s.name + " papers (ZIP)</a>";
-      if (parts > 1) {
-        h += '<div class="sep-line"></div>';
-        for (var i = 1; i <= parts; i++) {
-          var c = Math.min(i * CHUNK, n) - (i - 1) * CHUNK;
-          h += '<a role="menuitem" href="' + REL + s.key + "_part" + i + '.zip" download>Part ' + i + " (" + c + " papers)</a>";
-        }
-      }
-      h += "</div></div>";
-    }
+    var zipSubjects = state.subject === "all" ? SUBJECTS : [find(state.subject)];
+    h += '<div class="dd right" data-k="zip"><button class="pill solo accent" type="button" aria-haspopup="menu" aria-expanded="false">' + ICON.dl + "Download ZIP" + ICON.chev + '</button>' +
+      '<div class="dd-menu" role="menu" hidden>';
+    zipSubjects.forEach(function (z) {
+      h += '<a role="menuitem" href="' + REL + z.key + '.zip" download>' + (state.subject === "all" ? z.name + " (ZIP)" : "All " + z.name + " papers (ZIP)") + "</a>";
+    });
+    h += "</div></div>";
     pills.innerHTML = h;
   }
   function closeMenus() {
@@ -307,7 +297,7 @@
   }
   nav.addEventListener("click", function (e) {
     var a = e.target.closest(".nav-link");
-    if (!a || !a.dataset.s || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     go(a.dataset.s, true);
   });
