@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenBoards: Free CBSE Class 10 PYQs, Previous Year Question Papers</title>
   <meta name="description" content="Free CBSE Class 10 previous year question papers (PYQs) for Maths, Science, SST, English, Hindi and AI/IT. View online or download ZIPs. No login, no ads.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -35,8 +35,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#111827">
 
+  <script>try{if(localStorage.getItem("ob-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/theme.js" defer></script>
 
   <!-- Structured data: site name + logo for Google results -->
   <script type="application/ld+json">
@@ -105,128 +108,52 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="OpenBoards Home">
-        <span class="brand-name">OpenBoards</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="/">Home</a>
-        <a href="/papers">All PYQs</a>
-        <a href="/questions">Question Bank</a>
-        <a href="/legal">About &amp; Terms</a>
-      </nav>
-      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle light or dark mode">
-        Theme
-      </button>
+<a class="skip-link" href="#main-content" style="position:absolute;left:-999px">Skip to main content</a>
+<button class="theme-btn theme-fab" type="button" data-theme-toggle></button>
+<main id="main-content" class="landing">
+  <div class="glow-top" aria-hidden="true"><i></i><i></i></div>
+  <div class="glow-mid" aria-hidden="true"></div>
+  <section class="hero">
+    <h1>Free <span class="hl">10th Boards PYQs</span>: CBSE Class 10 Previous Year Question Papers</h1>
+    <p class="lead">OpenBoards is a fast, ad-free, no-login archive of <strong>700+ CBSE Class 10 previous year question papers</strong>. Open any paper in one click, download a whole subject as a ZIP, and switch between light and dark mode.</p>
+    <div class="cta">
+      <a class="btn-primary" href="/papers">Browse All 700+ PYQs</a>
     </div>
-  </header>
-
-  <main id="main-content" role="main">
-    <!-- Hero & Direct GEO Answer Block -->
-    <section class="hero-section" aria-labelledby="hero-heading">
-      <div class="container">
-        <p class="eyebrow">Open-Source CBSE Class 10 Archive · 700+ Papers · Zero Ads · No Login</p>
-        <h1 id="hero-heading">Free 10th Boards PYQs: CBSE Class 10 Previous Year Question Papers</h1>
-        <p class="hero-lead">
-          OpenBoards is a fast, ad-free, no-login archive of <strong>700+ CBSE Class 10 previous year question papers</strong>.
-          Open any paper in one click, download full subject ZIP archives offline, and switch seamlessly between light mode and dark mode.
-        </p>
-        <div class="hero-cta-group">
-          <a href="/papers" class="btn btn-primary">Browse All 700+ PYQs</a>
-          <a href="/questions" class="btn btn-secondary">Explore Practice Questions</a>
-        </div>
-
-        <aside class="geo-summary-box" aria-label="Quick Summary">
-          <h2>Why Students Use OpenBoards for CBSE Class 10 PYQs</h2>
-          <ul>
-            <li><strong>700+ Board Papers:</strong> Organized across Mathematics, Science, Social Science, English, Hindi Course A, Hindi Course B, and AI / IT.</li>
-            <li><strong>Zero Ads &amp; No Login:</strong> No sign-up gates, paywalls, pop-ups, or tracking clutter—start practicing immediately.</li>
-            <li><strong>One-Click View &amp; Bulk ZIPs:</strong> Read papers directly in your browser or download entire subject sets as ZIP files for offline study.</li>
-            <li><strong>Light &amp; Dark Mode:</strong> Built for comfortable late-night and daytime board exam preparation.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Subject Directory Section -->
-    <section class="subjects-section" id="subjects" aria-labelledby="subjects-heading">
-      <div class="container">
-        <h2 id="subjects-heading">CBSE Class 10 Previous Year Question Papers by Subject</h2>
-        <p>Select a subject to view papers immediately or download bulk subject ZIP collections with no login required.</p>
-
-        <div class="subject-grid">
-          <article class="subject-card">
-            <h3><a href="/papers?subject=mathematics">Mathematics PYQs</a></h3>
-            <p>Class 10 Maths previous year board papers, case-study questions, and set variations for offline and online practice.</p>
-          </article>
-          <article class="subject-card">
-            <h3><a href="/papers?subject=science">Science PYQs</a></h3>
-            <p>Physics, Chemistry, and Biology board question papers covering numericals, reactions, diagrams, and assertion-reason items.</p>
-          </article>
-          <article class="subject-card">
-            <h3><a href="/papers?subject=social-science">Social Science (SST) PYQs</a></h3>
-            <p>History, Geography, Political Science, and Economics board papers including source-based and map-oriented questions.</p>
-          </article>
-          <article class="subject-card">
-            <h3><a href="/papers?subject=english">English PYQs</a></h3>
-            <p>Class 10 English board papers covering reading comprehension, grammar, analytical writing, and literature extracts.</p>
-          </article>
-          <article class="subject-card">
-            <h3><a href="/papers?subject=hindi-course-a">Hindi Course A PYQs</a></h3>
-            <p>Previous year CBSE Class 10 Hindi Course A papers for literature, grammar, and composition practice.</p>
-          </article>
-          <article class="subject-card">
-            <h3><a href="/papers?subject=hindi-course-b">Hindi Course B PYQs</a></h3>
-            <p>Previous year CBSE Class 10 Hindi Course B papers focused on comprehension, writing skills, and prose/poetry.</p>
-          </article>
-          <article class="subject-card">
-            <h3><a href="/papers?subject=ai-it">AI / IT PYQs</a></h3>
-            <p>Class 10 Artificial Intelligence and Information Technology board papers covering employability and subject-specific skills.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Concise FAQ Section Matching JSON-LD -->
-    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading">Frequently Asked Questions About Free 10th Boards PYQs</h2>
-
-        <details open>
-          <summary>How do I download Class 10 board papers without login on OpenBoards?</summary>
-          <p>Go to <a href="/papers">All PYQs</a>, pick your subject or search by year/set, and either click once to view a paper in your browser or use the subject ZIP download option—no account or registration is required.</p>
-        </details>
-
-        <details>
-          <summary>Are the 700+ CBSE Class 10 PYQs really free and ad-free?</summary>
-          <p>Yes. OpenBoards is an open-source, zero-ad archive built so Class 10 students can access previous year question papers without intrusive ads or login walls.</p>
-        </details>
-
-        <details>
-          <summary>Which subjects are available on OpenBoards?</summary>
-          <p>OpenBoards provides 700+ papers across Mathematics, Science, Social Science, English, Hindi Course A, Hindi Course B, and AI / IT.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-inner">
-      <p><strong>OpenBoards</strong> — Free, open-source, zero-ad archive of 700+ CBSE Class 10 PYQs.</p>
-      <nav aria-label="Footer Navigation">
-        <a href="/">Home</a>
-        <a href="/papers">Papers</a>
-        <a href="/questions">Questions</a>
-        <a href="/legal">Legal &amp; Credits</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </nav>
+    <div class="features">
+      <div class="feature"><div class="in"><div class="ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h8"/></svg></span></div><div><h2>700+ board papers</h2><p>Mathematics, Science, Social Science, English, Hindi A and B, and AI / IT.</p></div></div></div>
+      <div class="feature"><div class="in"><div class="ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span></div><div><h2>No ads, no login</h2><p>No sign-up, paywall or pop-ups. Open a paper and start solving.</p></div></div></div>
+      <div class="feature"><div class="in"><div class="ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg></span></div><div><h2>View or download</h2><p>Read in your browser, or download a full subject as one ZIP for offline study.</p></div></div></div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script src="/assets/js/app.js" defer></script>
-  <script src="/assets/js/track.js" defer></script>
+<section class="seo-sec" aria-labelledby="subjects-heading">
+  <h2 id="subjects-heading">CBSE Class 10 Previous Year Question Papers by Subject</h2>
+  <p>Pick a subject to view its papers straight away. No login is needed.</p>
+  <ul class="seo-list"><li><a href="/papers?subject=math">Mathematics PYQs</a><span>Class 10 Maths board papers with case-study questions and every set.</span></li><li><a href="/papers?subject=science">Science PYQs</a><span>Physics, Chemistry and Biology papers with numericals and assertion-reason questions.</span></li><li><a href="/papers?subject=social">Social Science PYQs</a><span>History, Geography, Political Science and Economics, with source-based and map questions.</span></li><li><a href="/papers?subject=english">English PYQs</a><span>Reading, grammar, writing and literature papers.</span></li><li><a href="/papers?subject=hindi_a">Hindi Course A PYQs</a><span>Literature, grammar and composition practice.</span></li><li><a href="/papers?subject=hindi_b">Hindi Course B PYQs</a><span>Comprehension, writing skills and prose and poetry.</span></li><li><a href="/papers?subject=ait">AI / IT PYQs</a><span>Artificial Intelligence and Information Technology skill papers.</span></li></ul>
+</section>
+
+<section class="seo-sec" id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently Asked Questions</h2>
+  <details open><summary>How do I download Class 10 board papers without login on OpenBoards?</summary><p>Go to <a href="/papers">All PYQs</a>, pick your subject or search by year or set, and either click once to view a paper in your browser or use the subject ZIP download option. No account or registration is required.</p></details>
+  <details><summary>Are the 700+ CBSE Class 10 PYQs really free and ad-free?</summary><p>Yes. OpenBoards is an open-source, zero-ad archive built so Class 10 students can access previous year question papers without intrusive ads or login walls.</p></details>
+  <details><summary>Which subjects are available on OpenBoards?</summary><p>OpenBoards provides 700+ papers across Mathematics, Science, Social Science, English, Hindi Course A, Hindi Course B, and AI / IT.</p></details>
+</section>
+
+<footer class="site-foot">
+  <div class="cols">
+    <div class="about"><a class="brand" href="/">OpenBoards</a><p>Class 10 board papers, organised and open to everyone.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="/">Home</a></li><li><a href="/papers">All papers</a></li></ul></div>
+    <div><h4>Subjects</h4><ul><li><a href="/papers?subject=math">Mathematics</a></li><li><a href="/papers?subject=science">Science</a></li><li><a href="/papers?subject=social">Social Science</a></li><li><a href="/papers?subject=english">English</a></li><li><a href="/papers?subject=hindi_a">Hindi Course A</a></li><li><a href="/papers?subject=hindi_b">Hindi Course B</a></li><li><a href="/papers?subject=ait">AI / IT</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/legal#privacy">Privacy Policy</a></li><li><a href="/legal#terms">Terms &amp; Conditions</a></li></ul></div>
+  </div>
+  <div class="bottom">
+    <span>&copy; 2026 <b>OpenBoards</b>. Independent project, not affiliated with CBSE or NCERT. UI inspired by PyqHub.</span>
+    <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="made" href="https://github.com/meoponly" target="_blank" rel="noopener">Made by meoponly</a><a class="made" href="https://github.com/meoponly/OpenBoards" target="_blank" rel="noopener">Source on GitHub</a></span>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/track.js"></script>
 </body>
 </html>
